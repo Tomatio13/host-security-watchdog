@@ -1,0 +1,43 @@
+rules:
+  - category: auth_failure
+    severity: medium
+    threshold: 1
+    window_seconds: 300
+    dedupe_seconds: 600
+    description: Repeated SSH authentication failures from the same source.
+  - category: sudo_auth_failure
+    severity: medium
+    threshold: 1
+    window_seconds: 300
+    dedupe_seconds: 300
+    description: Repeated sudo authentication failures on the local host.
+  - category: auth_success
+    severity: high
+    threshold: 1
+    window_seconds: 60
+    dedupe_seconds: 900
+    description: Successful remote login.
+  - category: privilege_escalation
+    severity: high
+    threshold: 1
+    window_seconds: 60
+    dedupe_seconds: 900
+    description: sudo or su activity detected.
+  - category: ufw_block
+    severity: medium
+    threshold: 3
+    window_seconds: 300
+    dedupe_seconds: 300
+    description: Repeated UFW block events from external sources.
+  - category: new_listen_port
+    severity: high
+    threshold: 1
+    window_seconds: 60
+    dedupe_seconds: 900
+    description: A new non-loopback listening port was detected.
+  - category: host_resource_pressure
+    severity: high
+    threshold: 1
+    window_seconds: 60
+    dedupe_seconds: 600
+    description: Host CPU, memory, or disk usage exceeded configured thresholds.

@@ -1,0 +1,28 @@
+[project]
+name = "host-security-watchdog"
+version = "0.1.0"
+description = "Single-host Linux security watchdog with Fluent Bit, Strands Agents, and Discord."
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0.1",
+  "requests>=2.32.3",
+  "strands-agents[openai]>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.5",
+]
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,13 @@
+[Unit]
+Description=Fluent Bit for Security Alert Agent
+After=network.target security-alert-agent.service
+Wants=security-alert-agent.service
+
+[Service]
+Type=simple
+ExecStart=/opt/fluent-bit/bin/fluent-bit -c /opt/host-security-watchdog/infra/fluent-bit/fluent-bit.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

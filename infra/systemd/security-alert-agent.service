@@ -1,0 +1,15 @@
+[Unit]
+Description=Host Security Watchdog
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/host-security-watchdog
+EnvironmentFile=/opt/host-security-watchdog/.env
+ExecStart=/opt/host-security-watchdog/.venv/bin/python -m security_alert_agent.main
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

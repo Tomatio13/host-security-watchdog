@@ -1,0 +1,26 @@
+.venv/
+.state/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+
+# Local env files
+.env
+.env.local
+
+# Python artifacts
+*.pyc
+*.pyo
+*.pyd
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Build artifacts
+build/
+dist/
+
+# IDE / editor
+.idea/
+.vscode/
